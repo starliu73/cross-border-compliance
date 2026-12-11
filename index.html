@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨境电商合规数据库 · Cross-Border Compliance DB</title>
+<meta name="description" content="覆盖 24 个国家/地区的跨境电商合规数据库：关税与 de minimis、VAT/GST、产品认证、EPR、境内责任人、数据申报、法规时间线与合规自检清单。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-row">
+        <div class="brand-mark">CB</div>
+        <div>
+          <div class="brand-name">跨境电商合规数据库</div>
+          <div class="brand-sub">Compliance Intelligence</div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-label">工作台</div>
+      <button class="nav-item active" data-view="overview"><span class="ni">◈</span><span class="nt">全球总览</span><span class="nb">01</span></button>
+      <button class="nav-item" data-view="countries"><span class="ni">▦</span><span class="nt">国家 / 地区库</span><span class="nb">24</span></button>
+      <button class="nav-item" data-view="matrix"><span class="ni">⇄</span><span class="nt">多国对比矩阵</span><span class="nb">03</span></button>
+      <button class="nav-item" data-view="timeline"><span class="ni">⌁</span><span class="nt">法规时间线</span><span class="nb">22</span></button>
+      <div class="nav-label" style="margin-top:16px">工具</div>
+      <button class="nav-item" data-view="checklist"><span class="ni">✓</span><span class="nt">合规自检清单</span><span class="nb">05</span></button>
+      <button class="nav-item" data-view="about"><span class="ni">ⓘ</span><span class="nt">数据说明</span><span class="nb">06</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div>数据快照 <span class="ver" id="verDate">2026-11-13</span> · v<span class="ver">1.0.0</span></div>
+      <p>法规持续变动，落地前须以官方公报复核。</p>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <header class="topbar">
+      <div class="search-wrap">
+        <span class="si">⌕</span>
+        <input class="search-input" id="globalSearch" type="search" placeholder="搜索国家 / 法规 / 认证，如 GPSR、IOSS、锂电池、de minimis" autocomplete="off">
+        <span class="search-kbd">/</span>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-meta">覆盖 <b id="metaCount">24</b> 个市场 · 快照 <b id="metaDate">2026-11-13</b></div>
+      <button class="icon-btn" id="themeBtn" title="切换明暗主题">◐</button>
+      <button class="icon-btn" id="exportBtn" title="导出全库 JSON">⇩</button>
+    </header>
+
+    <main class="content">
+      <!-- ---------- Overview ---------- -->
+      <section class="view active" id="view-overview">
+        <div class="page-head">
+          <div class="eyebrow">Global Compliance Overview</div>
+          <h1>全球跨境电商<span class="hl">合规态势</span>总览</h1>
+          <p class="sub">2026 年是规则重构的分水岭：欧美小额免税红利终结、欧盟责任人/EPR 执法趋严、日本消费税改革落地。本库把分散的法规情报收敛为可检索、可对比、可执行的合规清单。</p>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="section-title"><h2>2026 关键风向</h2><span class="st-note">按影响面排序 · 点击查看法规详情</span></div>
+        <div class="callout">
+          <div class="co-icon">◆</div>
+          <div>
+            <h3>低值包裹免税时代结束，成本模型必须重算</h3>
+            <p>美国自 2025-08-29 全面终止 <span class="accent">$800 de minimis</span>；欧盟自 2026-07-01 取消 <span class="accent">€150 关税豁免</span>，过渡期按 HS 类目每类 €3 征收；日本自 2026-01-01 取消 1 万日元以下消费税豁免。直邮小包的利润结构被系统性改写，海外仓批量清关成为主流对冲路径。</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="panel">
+            <div class="panel-head"><h2>近期法规节点</h2><button class="btn btn-sm btn-ghost" data-goto="timeline">查看全部 →</button></div>
+            <div class="panel-body"><div id="overviewTimeline"></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>市场分布与风险</h2><span class="hint">风险等级 1–5</span></div>
+            <div class="panel-body">
+              <div id="regionBars" style="margin-bottom:18px"></div>
+              <div id="riskBars"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>重点市场速览</h2><button class="btn btn-sm btn-ghost" data-goto="countries">进入国家库 →</button></div>
+        <div class="country-grid" id="overviewCards"></div>
+      </section>
+
+      <!-- ---------- Countries ---------- -->
+      <section class="view" id="view-countries">
+        <div class="page-head">
+          <div class="eyebrow">Country / Region Database</div>
+          <h1>国家与地区<span class="hl">合规档案</span></h1>
+          <p class="sub">每个市场按税务、清关、产品认证、EPR、数据与平台责任、禁限售、处罚、关键节点与合规动作结构化存档，并标注来源等级。</p>
+        </div>
+        <div class="filter-bar">
+          <span class="filter-label">区域</span>
+          <div class="filter-group" id="regionChips"></div>
+          <span class="filter-sep"></span>
+          <span class="filter-label">风险</span>
+          <div class="filter-group" id="riskChips"></div>
+          <span class="filter-sep"></span>
+          <div class="filter-group"><button class="chip" id="eprOnly">仅看 EPR 强制</button></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <div class="hint" id="countryCount"></div>
+          <div class="btn-row"><button class="btn btn-sm" id="clearFilters">清除筛选</button><button class="btn btn-sm btn-primary" id="compareSelected">加入对比 →</button></div>
+        </div>
+        <div class="country-grid" id="countryGrid"></div>
+      </section>
+
+      <!-- ---------- Matrix ---------- -->
+      <section class="view" id="view-matrix">
+        <div class="page-head">
+          <div class="eyebrow">Side-by-Side Comparison</div>
+          <h1>多国<span class="hl">横向对比矩阵</span></h1>
+          <p class="sub">最多选择 4 个市场，逐项对比税负、清关、认证、EPR 与责任人要求，快速判断多市场铺货的合规增量。</p>
+        </div>
+        <div class="picker" id="matrixPicker"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap">
+          <div class="hint" id="matrixHint"></div>
+          <div class="btn-row"><button class="btn btn-sm" id="matrixDefault">默认组合</button><button class="btn btn-sm" id="matrixCsv">导出对比 CSV</button></div>
+        </div>
+        <div class="matrix-wrap" id="matrixWrap"></div>
+      </section>
+
+      <!-- ---------- Timeline ---------- -->
+      <section class="view" id="view-timeline">
+        <div class="page-head">
+          <div class="eyebrow">Regulatory Milestones</div>
+          <h1>法规<span class="hl">生效时间线</span></h1>
+          <p class="sub">已生效节点降低透明度，未来节点高亮显示。覆盖 2021–2029 年关键制度切换点，点击来源可跳转核验。</p>
+        </div>
+        <div class="filter-bar">
+          <span class="filter-label">时间</span>
+          <div class="filter-group" id="yearChips"></div>
+          <span class="filter-sep"></span>
+          <span class="filter-label">市场</span>
+          <div class="filter-group" id="tlRegionChips"></div>
+        </div>
+        <div class="hint" id="timelineCount" style="margin-bottom:14px"></div>
+        <div class="timeline" id="timelineList"></div>
+      </section>
+
+      <!-- ---------- Checklist ---------- -->
+      <section class="view" id="view-checklist">
+        <div class="page-head">
+          <div class="eyebrow">Compliance Checklist Generator</div>
+          <h1>按市场与品类生成<span class="hl">合规自检清单</span></h1>
+          <p class="sub">选择目标市场与商品品类，自动汇总必须完成的动作，按优先级分组。勾选状态保存在本机浏览器，可导出 CSV 或打印。</p>
+        </div>
+        <div class="cl-config">
+          <div class="cfg-box"><h3>目标市场 <span class="hint" id="marketSelCount"></span></h3><div class="cfg-chips" id="marketChips"></div></div>
+          <div class="cfg-box"><h3>商品品类 <span class="hint" id="catSelCount"></span></h3><div class="cfg-chips" id="categoryChips"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-txt" id="progressTxt">0 / 0</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+          <button class="btn btn-sm" id="checkAll">全部标记完成</button>
+          <button class="btn btn-sm" id="uncheckAll">重置勾选</button>
+          <button class="btn btn-sm" id="clCsv">导出清单 CSV</button>
+          <button class="btn btn-sm" id="clPrint">打印 / 存 PDF</button>
+        </div>
+        <div id="checklistBody"></div>
+      </section>
+
+      <!-- ---------- About ---------- -->
+      <section class="view" id="view-about">
+        <div class="page-head">
+          <div class="eyebrow">Data Notes & Disclaimer</div>
+          <h1>数据<span class="hl">口径与说明</span></h1>
+          <p class="sub">说明本库的收录范围、字段字典、来源分级与已知不确定性，便于把情报转化为内部合规台账。</p>
+        </div>
+        <div class="disclaimer" style="margin-bottom:16px">
+          <b>重要提示：</b>本库是合规情报索引，不构成法律、税务或报关意见。2026 年多国处于规则过渡期，部分数值来自权威媒体或行业机构转述（已在来源中标为「待复核」）。实际注册、申报、认证与定价决策，必须以目的国官方公报、主管机关指引或持牌顾问意见为准。
+        </div>
+        <div class="grid-2">
+          <div class="panel"><div class="panel-head"><h2>收录范围</h2></div><div class="panel-body prose" id="aboutScope"></div></div>
+          <div class="panel"><div class="panel-head"><h2>来源分级</h2></div><div class="panel-body prose">
+            <p><span class="badge official">官方</span> 政府机关、税务机关、海关、贸促机构发布的法规、公告与指南，可直接作为核验起点。</p>
+            <p><span class="badge media">权威媒体</span> 主流媒体、地方商务主管部门对政策的整理报道，事实性较强但仍建议回溯原文。</p>
+            <p><span class="badge industry">待复核</span> 行业媒体、服务商解读与测算。时效性好但口径可能偏差，凡标注此类来源的数值（税率、门槛、罚款比例、成本估算）均须二次核验。</p>
+            <p>每个国家档案的「来源」页签列出对应链接，可点击直达。</p>
+          </div></div>
+        </div>
+        <div class="panel" style="margin-top:16px"><div class="panel-head"><h2>字段字典</h2><span class="hint">供内部系统对接 / 数据二次开发</span></div><div class="panel-body">
+          <table class="field-table">
+            <tr><th>tax / vat</th><td>流转税名称、税率、注册门槛、税号/税务代表要求、平台代扣代缴边界</td></tr>
+            <tr><th>customs</th><td>低值免税（de minimis）状态、关税计征规则、生效日期、过渡期说明</td></tr>
+            <tr><th>product</th><td>强制认证清单、标签与说明书语言、境内责任人 / 进口商要求</td></tr>
+            <tr><th>epr</th><td>生产者责任延伸是否强制、覆盖品类、主管登记机构</td></tr>
+            <tr><th>data</th><td>隐私法规、平台向税务机关报送数据的义务</td></tr>
+            <tr><th>restricted</th><td>常见禁限售与高风险品类</td></tr>
+            <tr><th>penalties</th><td>典型处罚与业务后果（下架、扣货、补税、罚款）</td></tr>
+            <tr><th>actions</th><td>该市场的优先合规动作，可直接转为内部待办</td></tr>
+            <tr><th>confidence</th><td>official / mixed / industry —— 该档案整体的来源可靠度</td></tr>
+          </table>
+        </div></div>
+        <div class="panel" style="margin-top:16px"><div class="panel-head"><h2>全部来源</h2><span class="hint" id="sourceCount"></span></div><div class="panel-body" id="aboutSources"></div></div>
+        <div class="panel" style="margin-top:16px"><div class="panel-head"><h2>维护建议</h2></div><div class="panel-body prose">
+          <ul>
+            <li>按季度复核「待复核」标签的数值：税率、注册门槛、平台代扣范围、过渡期费用。</li>
+            <li>新增市场时，在 <span class="mono accent">data.js → COUNTRIES</span> 追加一条同结构对象；法规节点追加到 <span class="mono accent">TIMELINE</span>；自检动作追加到 <span class="mono accent">RULES</span> 即可，界面会自动扩展。</li>
+            <li>将本库接入内部台账时，建议以 <span class="mono accent">id</span>（国家代码）作为主键，<span class="mono accent">updated</span> 作为数据新鲜度字段。</li>
+            <li>点击右上角导出按钮可下载完整 JSON，便于离线归档或导入 BI / 数据库。</li>
+          </ul>
+        </div></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============ Drawer ============ -->
+<div class="drawer-mask" id="drawerMask"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="国家合规详情">
+  <div class="drawer-head" id="drawerHead"></div>
+  <div class="drawer-tabs" id="drawerTabs"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
